@@ -1,4 +1,4 @@
-=== Gratis Social ===
+=== Juslintek Social Share ===
 Contributors: juslintek
 Tags: social sharing, share buttons, social media, sharing, social
 Requires at least: 6.4
@@ -14,8 +14,6 @@ Lightweight social sharing buttons with no tracking and no third-party JavaScrip
 
 Lightweight social sharing buttons with no tracking and no third-party JavaScript.
 
-Part of the Gratis suite — a collection of free, no-upsell WordPress plugins.
-
 **Features:**
 
 * Share to Facebook, X, LinkedIn, Pinterest and email
@@ -23,9 +21,11 @@ Part of the Gratis suite — a collection of free, no-upsell WordPress plugins.
 * No tracking and no third-party JS SDK
 * Optional, provider-driven share counts
 
-**Philosophy:**
+**Usage:**
 
-Everything is free. No "Pro" version, no locked features, no nag screens. Optional managed cloud services may be offered separately to cover infrastructure costs.
+Place buttons manually with the `[juslintek_share]` shortcode. Attributes: `url`, `title`, `networks` (comma list), `label`, `counts` ("1" or "0").
+
+Share counts come from the `juslintek_social_share_count` filter, which receives `null`, the network and the URL and should return an integer or null. Results are cached for one hour.
 
 == Installation ==
 
@@ -35,9 +35,9 @@ Everything is free. No "Pro" version, no locked features, no nag screens. Option
 
 == Frequently Asked Questions ==
 
-= Is this plugin really free? =
+= How do I add share counts? =
 
-Yes. Everything is free — no "Pro" version, no locked features, and no nag screens. Optional managed cloud services may be offered separately to cover infrastructure costs.
+Hook the `juslintek_social_share_count` filter and return a count for the given network and URL.
 
 = Does this plugin make external HTTP requests? =
 

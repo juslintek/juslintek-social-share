@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Social;
+namespace Juslintek\SocialShare;
 
 defined('ABSPATH') || exit;
 
@@ -10,7 +10,7 @@ defined('ABSPATH') || exit;
  * Sharing uses each network's public share-intent URL only — no third-party
  * JavaScript SDK and no tracking pixels. Buttons can be auto-appended to post
  * content (inline), shown as a floating sidebar, or placed manually with the
- * [gratis_share] shortcode.
+ * [juslintek_share] shortcode.
  */
 final class ShareButtons {
 
@@ -24,11 +24,11 @@ final class ShareButtons {
      */
     public static function networkLabels(): array {
         return [
-            'facebook'  => __('Facebook', 'gratis-social'),
-            'x'         => __('X', 'gratis-social'),
-            'linkedin'  => __('LinkedIn', 'gratis-social'),
-            'pinterest' => __('Pinterest', 'gratis-social'),
-            'email'     => __('Email', 'gratis-social'),
+            'facebook'  => __('Facebook', 'juslintek-social-share'),
+            'x'         => __('X', 'juslintek-social-share'),
+            'linkedin'  => __('LinkedIn', 'juslintek-social-share'),
+            'pinterest' => __('Pinterest', 'juslintek-social-share'),
+            'email'     => __('Email', 'juslintek-social-share'),
         ];
     }
 
@@ -59,9 +59,10 @@ final class ShareButtons {
     }
 
     /**
-     * Register the [gratis_share] shortcode.
+     * Register the [juslintek_share] shortcode.
      */
     public static function registerShortcode(): void {
+        add_shortcode('juslintek_share', [__CLASS__, 'shortcode']);
         add_shortcode('gratis_share', [__CLASS__, 'shortcode']);
     }
 
@@ -71,7 +72,7 @@ final class ShareButtons {
      *
      * @param array<string,string>|string $atts Shortcode attributes.
      */
-    public static function shortcode($atts): string {
+    public static function shortcode($atts, string $content = '', string $tag = 'juslintek_share'): string {
         $atts = shortcode_atts(
             [
                 'url'      => '',
@@ -81,7 +82,7 @@ final class ShareButtons {
                 'counts'   => '',
             ],
             is_array($atts) ? $atts : [],
-            'gratis_share'
+            '' !== $tag ? $tag : 'juslintek_share'
         );
 
         $args = ['context' => 'shortcode'];
@@ -146,7 +147,7 @@ final class ShareButtons {
             return '';
         }
 
-        return '<svg class="gratis-share-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="currentColor">' . $path . '</svg>';
+        return '<svg class="juslintek-share-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="currentColor">' . $path . '</svg>';
     }
 
     /**
@@ -174,7 +175,7 @@ final class ShareButtons {
         }
 
         $show_label = array_key_exists('label', $args) ? '' !== (string) $args['label'] : Settings::getBool('show_label', true);
-        $label_text = array_key_exists('label', $args) ? (string) $args['label'] : Settings::getString('label', __('Share', 'gratis-social'));
+        $label_text = array_key_exists('label', $args) ? (string) $args['label'] : Settings::getString('label', __('Share', 'juslintek-social-share'));
         $show_count = array_key_exists('counts', $args) ? (bool) $args['counts'] : Settings::getBool('show_counts', false);
 
         $icon_style = Settings::getString('icon_style', 'solid');
@@ -187,39 +188,39 @@ final class ShareButtons {
         self::enqueueAssets();
 
         $wrap_classes = [
-            'gratis-share',
-            'gratis-share--' . sanitize_html_class($context),
-            'gratis-share--' . sanitize_html_class($size),
-            'gratis-share--style-' . sanitize_html_class($icon_style),
-            'gratis-share--color-' . sanitize_html_class($color),
+            'juslintek-share',
+            'juslintek-share--' . sanitize_html_class($context),
+            'juslintek-share--' . sanitize_html_class($size),
+            'juslintek-share--style-' . sanitize_html_class($icon_style),
+            'juslintek-share--color-' . sanitize_html_class($color),
         ];
 
         $style_attr = '';
         $safe_accent = sanitize_hex_color($accent);
         if (null !== $safe_accent) {
-            $style_attr = ' style="--gratis-share-accent:' . esc_attr($safe_accent) . ';"';
+            $style_attr = ' style="--juslintek-share-accent:' . esc_attr($safe_accent) . ';"';
         }
 
         $aria = 'floating' === $context
-            ? esc_attr__('Share this post (floating)', 'gratis-social')
-            : esc_attr__('Share this post', 'gratis-social');
+            ? esc_attr__('Share this post (floating)', 'juslintek-social-share')
+            : esc_attr__('Share this post', 'juslintek-social-share');
 
         $html  = '<nav class="' . esc_attr(implode(' ', $wrap_classes)) . '"' . $style_attr . ' aria-label="' . $aria . '">';
 
         if ($show_label && 'floating' !== $context) {
-            $html .= '<span class="gratis-share-label">' . esc_html($label_text) . '</span>';
+            $html .= '<span class="juslintek-share-label">' . esc_html($label_text) . '</span>';
         }
 
-        $html .= '<ul class="gratis-share-list">';
+        $html .= '<ul class="juslintek-share-list">';
         foreach ($networks as $network) {
             $intent  = self::intentUrl($network, $url, $title, $image);
             $name    = $labels[$network];
             $is_mail = 'email' === $network;
 
             // translators: %s is the social network name.
-            $aria_label = sprintf(__('Share on %s', 'gratis-social'), $name);
+            $aria_label = sprintf(__('Share on %s', 'juslintek-social-share'), $name);
             if ($is_mail) {
-                $aria_label = __('Share via email', 'gratis-social');
+                $aria_label = __('Share via email', 'juslintek-social-share');
             }
 
             $rel    = $is_mail ? '' : ' rel="noopener nofollow"';
@@ -229,14 +230,14 @@ final class ShareButtons {
             if ($show_count) {
                 $count = ShareCount::get($network, $url);
                 if (null !== $count) {
-                    $count_html = '<span class="gratis-share-count">' . esc_html(ShareCount::format($count)) . '</span>';
+                    $count_html = '<span class="juslintek-share-count">' . esc_html(ShareCount::format($count)) . '</span>';
                 }
             }
 
-            $html .= '<li class="gratis-share-item">';
-            $html .= '<a class="gratis-share-btn gratis-share-' . esc_attr($network) . '" href="' . esc_url($intent) . '"' . $target . $rel . ' aria-label="' . esc_attr($aria_label) . '">';
+            $html .= '<li class="juslintek-share-item">';
+            $html .= '<a class="juslintek-share-btn juslintek-share-' . esc_attr($network) . '" href="' . esc_url($intent) . '"' . $target . $rel . ' aria-label="' . esc_attr($aria_label) . '">';
             $html .= self::icon($network);
-            $html .= '<span class="gratis-share-name">' . esc_html($name) . '</span>';
+            $html .= '<span class="juslintek-share-name">' . esc_html($name) . '</span>';
             $html .= $count_html;
             $html .= '</a>';
             $html .= '</li>';
@@ -263,12 +264,12 @@ final class ShareButtons {
      * Register and enqueue the stylesheet. Safe to call multiple times.
      */
     public static function enqueueAssets(): void {
-        if (!wp_style_is('gratis-social', 'registered')) {
+        if (!wp_style_is('juslintek-social-share', 'registered')) {
             wp_register_style(
-                'gratis-social',
-                GRATIS_SOCIAL_URL . 'assets/social.css',
+                'juslintek-social-share',
+                JUSLINTEK_SOCIAL_URL . 'assets/social.css',
                 [],
-                GRATIS_SOCIAL_VERSION
+                JUSLINTEK_SOCIAL_VERSION
             );
         }
 
@@ -287,7 +288,7 @@ final class ShareButtons {
         }
 
         if (self::$assetsNeeded) {
-            wp_enqueue_style('gratis-social');
+            wp_enqueue_style('juslintek-social-share');
         }
     }
 }

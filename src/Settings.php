@@ -1,11 +1,11 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Social;
+namespace Juslintek\SocialShare;
 
 defined('ABSPATH') || exit;
 
 /**
- * Global Gratis Social settings, stored as a single option array and exposed
+ * Global Juslintek Social Share settings, stored as a single option array and exposed
  * through the WordPress Settings API on a submenu under Settings.
  *
  * Controls which networks appear, how/where buttons are displayed, the icon
@@ -14,11 +14,11 @@ defined('ABSPATH') || exit;
 final class Settings {
 
     /** Option name holding all settings. */
-    public const OPTION = 'gratis_social_settings';
+    public const OPTION = 'juslintek_social_settings';
 
     /** Settings group / page slug. */
-    private const GROUP = 'gratis_social_settings_group';
-    private const PAGE  = 'gratis-social-settings';
+    private const GROUP = 'juslintek_social_settings_group';
+    private const PAGE  = 'juslintek-social-share';
 
     /** Networks the plugin knows how to share to, in display order. */
     public const NETWORKS = ['facebook', 'x', 'linkedin', 'pinterest', 'email'];
@@ -38,7 +38,7 @@ final class Settings {
             'color'       => 'brand',    // brand | mono.
             'accent'      => '#1f6feb',
             'show_label'  => 1,
-            'label'       => __('Share', 'gratis-social'),
+            'label'       => __('Share', 'juslintek-social-share'),
             'show_counts' => 0,
         ];
     }
@@ -57,11 +57,11 @@ final class Settings {
         $settings = array_merge(self::defaults(), $stored);
 
         /**
-         * Filter the resolved Gratis Social settings.
+         * Filter the resolved Juslintek Social Share settings.
          *
          * @param array<string,mixed> $settings Merged settings.
          */
-        return (array) apply_filters('gratis_social_settings', $settings);
+        return (array) apply_filters('juslintek_social_settings', $settings);
     }
 
     /**
@@ -95,8 +95,8 @@ final class Settings {
      */
     public static function registerMenu(): void {
         add_options_page(
-            __('Gratis Social', 'gratis-social'),
-            __('Gratis Social', 'gratis-social'),
+            __('Juslintek Social Share', 'juslintek-social-share'),
+            __('Juslintek Social Share', 'juslintek-social-share'),
             'manage_options',
             self::PAGE,
             [__CLASS__, 'renderPage']
@@ -178,15 +178,15 @@ final class Settings {
      */
     public static function renderPage(): void {
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('You do not have permission to access this page.', 'gratis-social'));
+            wp_die(esc_html__('You do not have permission to access this page.', 'juslintek-social-share'));
         }
 
         $settings      = self::all();
         $network_names = ShareButtons::networkLabels();
 
         echo '<div class="wrap">';
-        echo '<h1>' . esc_html__('Gratis Social', 'gratis-social') . '</h1>';
-        echo '<p>' . esc_html__('Social share buttons with no tracking and no third-party JavaScript. Use the [gratis_share] shortcode for manual placement.', 'gratis-social') . '</p>';
+        echo '<h1>' . esc_html__('Juslintek Social Share', 'juslintek-social-share') . '</h1>';
+        echo '<p>' . esc_html__('Social share buttons with no tracking and no third-party JavaScript. Use the [juslintek_share] shortcode for manual placement.', 'juslintek-social-share') . '</p>';
 
         echo '<form method="post" action="options.php">';
         settings_fields(self::GROUP);
@@ -194,7 +194,7 @@ final class Settings {
         echo '<table class="form-table" role="presentation"><tbody>';
 
         // Networks.
-        echo '<tr><th scope="row">' . esc_html__('Networks', 'gratis-social') . '</th><td><fieldset>';
+        echo '<tr><th scope="row">' . esc_html__('Networks', 'juslintek-social-share') . '</th><td><fieldset>';
         foreach (self::NETWORKS as $network) {
             $label = $network_names[$network] ?? ucfirst($network);
             echo '<label style="display:inline-block;margin:0 1em .4em 0;"><input type="checkbox" name="' . esc_attr(self::OPTION) . '[networks][]" value="' . esc_attr($network) . '"' . checked(in_array($network, (array) $settings['networks'], true), true, false) . '> ' . esc_html($label) . '</label>';
@@ -202,13 +202,13 @@ final class Settings {
         echo '</fieldset></td></tr>';
 
         // Display mode.
-        echo '<tr><th scope="row"><label for="gs_display">' . esc_html__('Display', 'gratis-social') . '</label></th><td>';
-        echo '<select id="gs_display" name="' . esc_attr(self::OPTION) . '[display]">';
+        echo '<tr><th scope="row"><label for="juslintek_social_display">' . esc_html__('Display', 'juslintek-social-share') . '</label></th><td>';
+        echo '<select id="juslintek_social_display" name="' . esc_attr(self::OPTION) . '[display]">';
         $display_options = [
-            'inline'   => __('Inline (after post content)', 'gratis-social'),
-            'floating' => __('Floating sidebar', 'gratis-social'),
-            'both'     => __('Inline + floating sidebar', 'gratis-social'),
-            'none'     => __('Shortcode only', 'gratis-social'),
+            'inline'   => __('Inline (after post content)', 'juslintek-social-share'),
+            'floating' => __('Floating sidebar', 'juslintek-social-share'),
+            'both'     => __('Inline + floating sidebar', 'juslintek-social-share'),
+            'none'     => __('Shortcode only', 'juslintek-social-share'),
         ];
         foreach ($display_options as $value => $opt_label) {
             echo '<option value="' . esc_attr($value) . '"' . selected($settings['display'], $value, false) . '>' . esc_html($opt_label) . '</option>';
@@ -216,7 +216,7 @@ final class Settings {
         echo '</select></td></tr>';
 
         // Post types.
-        echo '<tr><th scope="row">' . esc_html__('Show on post types', 'gratis-social') . '</th><td><fieldset>';
+        echo '<tr><th scope="row">' . esc_html__('Show on post types', 'juslintek-social-share') . '</th><td><fieldset>';
         $public_types = get_post_types(['public' => true], 'objects');
         foreach ($public_types as $pt) {
             if ('attachment' === $pt->name) {
@@ -227,39 +227,39 @@ final class Settings {
         echo '</fieldset></td></tr>';
 
         // Icon style.
-        echo '<tr><th scope="row">' . esc_html__('Icon style', 'gratis-social') . '</th><td>';
-        foreach (['solid' => __('Solid', 'gratis-social'), 'outline' => __('Outline', 'gratis-social')] as $value => $opt_label) {
+        echo '<tr><th scope="row">' . esc_html__('Icon style', 'juslintek-social-share') . '</th><td>';
+        foreach (['solid' => __('Solid', 'juslintek-social-share'), 'outline' => __('Outline', 'juslintek-social-share')] as $value => $opt_label) {
             echo '<label style="margin-right:1em;"><input type="radio" name="' . esc_attr(self::OPTION) . '[icon_style]" value="' . esc_attr($value) . '"' . checked($settings['icon_style'], $value, false) . '> ' . esc_html($opt_label) . '</label>';
         }
         echo '</td></tr>';
 
         // Size.
-        echo '<tr><th scope="row"><label for="gs_size">' . esc_html__('Size', 'gratis-social') . '</label></th><td>';
-        echo '<select id="gs_size" name="' . esc_attr(self::OPTION) . '[size]">';
-        foreach (['small' => __('Small', 'gratis-social'), 'medium' => __('Medium', 'gratis-social'), 'large' => __('Large', 'gratis-social')] as $value => $opt_label) {
+        echo '<tr><th scope="row"><label for="juslintek_social_size">' . esc_html__('Size', 'juslintek-social-share') . '</label></th><td>';
+        echo '<select id="juslintek_social_size" name="' . esc_attr(self::OPTION) . '[size]">';
+        foreach (['small' => __('Small', 'juslintek-social-share'), 'medium' => __('Medium', 'juslintek-social-share'), 'large' => __('Large', 'juslintek-social-share')] as $value => $opt_label) {
             echo '<option value="' . esc_attr($value) . '"' . selected($settings['size'], $value, false) . '>' . esc_html($opt_label) . '</option>';
         }
         echo '</select></td></tr>';
 
         // Colour scheme.
-        echo '<tr><th scope="row">' . esc_html__('Colour', 'gratis-social') . '</th><td>';
-        foreach (['brand' => __('Brand colours', 'gratis-social'), 'mono' => __('Monochrome (accent)', 'gratis-social')] as $value => $opt_label) {
+        echo '<tr><th scope="row">' . esc_html__('Colour', 'juslintek-social-share') . '</th><td>';
+        foreach (['brand' => __('Brand colours', 'juslintek-social-share'), 'mono' => __('Monochrome (accent)', 'juslintek-social-share')] as $value => $opt_label) {
             echo '<label style="margin-right:1em;"><input type="radio" name="' . esc_attr(self::OPTION) . '[color]" value="' . esc_attr($value) . '"' . checked($settings['color'], $value, false) . '> ' . esc_html($opt_label) . '</label>';
         }
-        echo '<br><label>' . esc_html__('Accent colour', 'gratis-social') . ' <input type="text" name="' . esc_attr(self::OPTION) . '[accent]" value="' . esc_attr((string) $settings['accent']) . '" class="regular-text" style="max-width:120px;" placeholder="#1f6feb"></label>';
-        echo '<p class="description">' . esc_html__('Accent colour is used for hover (brand) or as the icon colour (monochrome).', 'gratis-social') . '</p>';
+        echo '<br><label>' . esc_html__('Accent colour', 'juslintek-social-share') . ' <input type="text" name="' . esc_attr(self::OPTION) . '[accent]" value="' . esc_attr((string) $settings['accent']) . '" class="regular-text" style="max-width:120px;" placeholder="#1f6feb"></label>';
+        echo '<p class="description">' . esc_html__('Accent colour is used for hover (brand) or as the icon colour (monochrome).', 'juslintek-social-share') . '</p>';
         echo '</td></tr>';
 
         // Label.
-        echo '<tr><th scope="row">' . esc_html__('Label', 'gratis-social') . '</th><td>';
-        echo '<label><input type="checkbox" name="' . esc_attr(self::OPTION) . '[show_label]" value="1"' . checked((int) $settings['show_label'], 1, false) . '> ' . esc_html__('Show a label before the buttons', 'gratis-social') . '</label> ';
+        echo '<tr><th scope="row">' . esc_html__('Label', 'juslintek-social-share') . '</th><td>';
+        echo '<label><input type="checkbox" name="' . esc_attr(self::OPTION) . '[show_label]" value="1"' . checked((int) $settings['show_label'], 1, false) . '> ' . esc_html__('Show a label before the buttons', 'juslintek-social-share') . '</label> ';
         echo '<input type="text" name="' . esc_attr(self::OPTION) . '[label]" value="' . esc_attr((string) $settings['label']) . '" class="regular-text" style="max-width:160px;">';
         echo '</td></tr>';
 
         // Share counts.
-        echo '<tr><th scope="row">' . esc_html__('Share counts', 'gratis-social') . '</th><td>';
-        echo '<label><input type="checkbox" name="' . esc_attr(self::OPTION) . '[show_counts]" value="1"' . checked((int) $settings['show_counts'], 1, false) . '> ' . esc_html__('Display share counts next to buttons', 'gratis-social') . '</label>';
-        echo '<p class="description">' . esc_html__('Counts are provided via the gratis_social_share_count filter (no third-party JS). Cached for one hour.', 'gratis-social') . '</p>';
+        echo '<tr><th scope="row">' . esc_html__('Share counts', 'juslintek-social-share') . '</th><td>';
+        echo '<label><input type="checkbox" name="' . esc_attr(self::OPTION) . '[show_counts]" value="1"' . checked((int) $settings['show_counts'], 1, false) . '> ' . esc_html__('Display share counts next to buttons', 'juslintek-social-share') . '</label>';
+        echo '<p class="description">' . esc_html__('Counts are provided via the juslintek_social_share_count filter (no third-party JS). Cached for one hour.', 'juslintek-social-share') . '</p>';
         echo '</td></tr>';
 
         echo '</tbody></table>';

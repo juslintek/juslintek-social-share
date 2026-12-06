@@ -1,89 +1,89 @@
 /**
- * Gratis Social — share button styles.
+ * Juslintek Social Share — share button styles.
  * No tracking, no external fonts/icons; SVGs are inlined with currentColor.
  */
 
-.gratis-share {
-	--gratis-share-accent: #1f6feb;
-	--gratis-share-gap: 8px;
-	--gratis-share-btn: 40px;
-	--gratis-share-radius: 8px;
-	--gratis-share-icon: 18px;
+.juslintek-share {
+	--juslintek-share-accent: #1f6feb;
+	--juslintek-share-gap: 8px;
+	--juslintek-share-btn: 40px;
+	--juslintek-share-radius: 8px;
+	--juslintek-share-icon: 18px;
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
-	gap: var(--gratis-share-gap);
+	gap: var(--juslintek-share-gap);
 	margin: 2rem 0;
 }
 
-.gratis-share-label {
+.juslintek-share-label {
 	font-size: 0.85rem;
 	font-weight: 600;
 	opacity: 0.7;
 }
 
-.gratis-share-list {
+.juslintek-share-list {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--gratis-share-gap);
+	gap: var(--juslintek-share-gap);
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.gratis-share-item {
+.juslintek-share-item {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.gratis-share-btn {
+.juslintek-share-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 0.5em;
-	min-width: var(--gratis-share-btn);
-	height: var(--gratis-share-btn);
+	min-width: var(--juslintek-share-btn);
+	height: var(--juslintek-share-btn);
 	padding: 0 0.6em;
-	border-radius: var(--gratis-share-radius);
+	border-radius: var(--juslintek-share-radius);
 	border: 1px solid transparent;
-	font-size: var(--gratis-share-icon);
+	font-size: var(--juslintek-share-icon);
 	line-height: 1;
 	text-decoration: none;
 	transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
-.gratis-share-btn:hover,
-.gratis-share-btn:focus-visible {
+.juslintek-share-btn:hover,
+.juslintek-share-btn:focus-visible {
 	transform: translateY(-1px);
 }
 
-.gratis-share-btn:focus-visible {
-	outline: 2px solid var(--gratis-share-accent);
+.juslintek-share-btn:focus-visible {
+	outline: 2px solid var(--juslintek-share-accent);
 	outline-offset: 2px;
 }
 
-.gratis-share-icon {
+.juslintek-share-icon {
 	flex: 0 0 auto;
 	width: 1em;
 	height: 1em;
 }
 
 /* The visible network name is shown only when there's room (shortcode/inline). */
-.gratis-share-name {
+.juslintek-share-name {
 	font-size: 0.8em;
 	font-weight: 600;
 }
 
-.gratis-share-count {
+.juslintek-share-count {
 	font-size: 0.72em;
 	font-weight: 700;
 	opacity: 0.75;
 }
 
 /* Icon-only by default; opt into labelled buttons with the modifier. */
-.gratis-share:not(.gratis-share--labelled) .gratis-share-name {
+.juslintek-share:not(.juslintek-share--labelled) .juslintek-share-name {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -96,75 +96,75 @@
 }
 
 /* ---- Sizes ---- */
-.gratis-share--small {
-	--gratis-share-btn: 32px;
-	--gratis-share-icon: 15px;
+.juslintek-share--small {
+	--juslintek-share-btn: 32px;
+	--juslintek-share-icon: 15px;
 }
 
-.gratis-share--large {
-	--gratis-share-btn: 48px;
-	--gratis-share-icon: 22px;
+.juslintek-share--large {
+	--juslintek-share-btn: 48px;
+	--juslintek-share-icon: 22px;
 }
 
 /* ---- Brand colours (solid) ---- */
-.gratis-share--color-brand.gratis-share--style-solid .gratis-share-btn {
+.juslintek-share--color-brand.juslintek-share--style-solid .juslintek-share-btn {
 	color: #fff;
 }
 
-.gratis-share--color-brand.gratis-share--style-solid .gratis-share-facebook { background: #1565d8; }
-.gratis-share--color-brand.gratis-share--style-solid .gratis-share-x { background: #000; }
-.gratis-share--color-brand.gratis-share--style-solid .gratis-share-linkedin { background: #0a66c2; }
-.gratis-share--color-brand.gratis-share--style-solid .gratis-share-pinterest { background: #e60023; }
-.gratis-share--color-brand.gratis-share--style-solid .gratis-share-email { background: #6b7280; }
+.juslintek-share--color-brand.juslintek-share--style-solid .juslintek-share-facebook { background: #1565d8; }
+.juslintek-share--color-brand.juslintek-share--style-solid .juslintek-share-x { background: #000; }
+.juslintek-share--color-brand.juslintek-share--style-solid .juslintek-share-linkedin { background: #0a66c2; }
+.juslintek-share--color-brand.juslintek-share--style-solid .juslintek-share-pinterest { background: #e60023; }
+.juslintek-share--color-brand.juslintek-share--style-solid .juslintek-share-email { background: #6b7280; }
 
-.gratis-share--color-brand.gratis-share--style-solid .gratis-share-btn:hover,
-.gratis-share--color-brand.gratis-share--style-solid .gratis-share-btn:focus-visible {
+.juslintek-share--color-brand.juslintek-share--style-solid .juslintek-share-btn:hover,
+.juslintek-share--color-brand.juslintek-share--style-solid .juslintek-share-btn:focus-visible {
 	filter: brightness(1.1);
 }
 
 /* ---- Brand colours (outline) ---- */
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-btn {
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-btn {
 	background: transparent;
 	border-color: currentColor;
 }
 
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-facebook { color: #1877f2; }
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-x { color: #000; }
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-linkedin { color: #0a66c2; }
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-pinterest { color: #e60023; }
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-email { color: #6b7280; }
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-facebook { color: #1877f2; }
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-x { color: #000; }
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-linkedin { color: #0a66c2; }
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-pinterest { color: #e60023; }
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-email { color: #6b7280; }
 
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-btn:hover,
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-btn:focus-visible {
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-btn:hover,
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-btn:focus-visible {
 	color: #fff;
 }
 
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-facebook:hover { background: #1877f2; }
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-x:hover { background: #000; }
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-linkedin:hover { background: #0a66c2; }
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-pinterest:hover { background: #e60023; }
-.gratis-share--color-brand.gratis-share--style-outline .gratis-share-email:hover { background: #6b7280; }
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-facebook:hover { background: #1877f2; }
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-x:hover { background: #000; }
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-linkedin:hover { background: #0a66c2; }
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-pinterest:hover { background: #e60023; }
+.juslintek-share--color-brand.juslintek-share--style-outline .juslintek-share-email:hover { background: #6b7280; }
 
 /* ---- Monochrome (accent) ---- */
-.gratis-share--color-mono.gratis-share--style-solid .gratis-share-btn {
-	background: var(--gratis-share-accent);
+.juslintek-share--color-mono.juslintek-share--style-solid .juslintek-share-btn {
+	background: var(--juslintek-share-accent);
 	color: #fff;
 }
 
-.gratis-share--color-mono.gratis-share--style-outline .gratis-share-btn {
+.juslintek-share--color-mono.juslintek-share--style-outline .juslintek-share-btn {
 	background: transparent;
-	color: var(--gratis-share-accent);
-	border-color: var(--gratis-share-accent);
+	color: var(--juslintek-share-accent);
+	border-color: var(--juslintek-share-accent);
 }
 
-.gratis-share--color-mono.gratis-share--style-outline .gratis-share-btn:hover,
-.gratis-share--color-mono.gratis-share--style-outline .gratis-share-btn:focus-visible {
-	background: var(--gratis-share-accent);
+.juslintek-share--color-mono.juslintek-share--style-outline .juslintek-share-btn:hover,
+.juslintek-share--color-mono.juslintek-share--style-outline .juslintek-share-btn:focus-visible {
+	background: var(--juslintek-share-accent);
 	color: #fff;
 }
 
 /* ---- Floating sidebar ---- */
-.gratis-share--floating {
+.juslintek-share--floating {
 	position: fixed;
 	top: 50%;
 	left: 12px;
@@ -174,13 +174,13 @@
 	flex-direction: column;
 }
 
-.gratis-share--floating .gratis-share-list {
+.juslintek-share--floating .juslintek-share-list {
 	flex-direction: column;
 }
 
 @media (max-width: 782px) {
 	/* Floating sidebar docks to the bottom as a horizontal bar on mobile. */
-	.gratis-share--floating {
+	.juslintek-share--floating {
 		top: auto;
 		bottom: 0;
 		left: 0;
@@ -193,19 +193,19 @@
 		backdrop-filter: blur(6px);
 	}
 
-	.gratis-share--floating .gratis-share-list {
+	.juslintek-share--floating .juslintek-share-list {
 		flex-direction: row;
 		justify-content: center;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.gratis-share-btn {
+	.juslintek-share-btn {
 		transition: none;
 	}
 
-	.gratis-share-btn:hover,
-	.gratis-share-btn:focus-visible {
+	.juslintek-share-btn:hover,
+	.juslintek-share-btn:focus-visible {
 		transform: none;
 	}
 }

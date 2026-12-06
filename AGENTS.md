@@ -1,4 +1,4 @@
-# Agent Guidance for Gratis Social
+# Agent Guidance for Juslintek Social Share
 
 ## Visual interpretation tooling
 
@@ -9,7 +9,7 @@
 
 ## Project context
 
-Gratis Social is a WordPress plugin for social share buttons (X, LinkedIn, Facebook, email) with customizable styling and icon sets.
+Juslintek Social Share is a WordPress plugin for social share buttons (X, LinkedIn, Facebook, email) with customizable styling and icon sets.
 
 ### Key focus areas for agents
 
@@ -32,5 +32,5 @@ Gratis Social is a WordPress plugin for social share buttons (X, LinkedIn, Faceb
 
 ## Related
 
-- `https://gratis.superglobalsdevelopment.com/docs/gratis-social/` — Gratis Social documentation
+- `https://superglobalsdevelopment.com/wordpress-plugins/docs/juslintek-social-share/` — Juslintek Social Share documentation
 - `mcp-for-page-builders` — Visual auditing MCP for page builders

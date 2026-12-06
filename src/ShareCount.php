@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Social;
+namespace Juslintek\SocialShare;
 
 defined('ABSPATH') || exit;
 
@@ -8,7 +8,7 @@ defined('ABSPATH') || exit;
  * Optional share-count provider.
  *
  * The plugin ships no third-party JavaScript SDK and makes no automatic
- * outbound API calls. Counts are resolved through the `gratis_social_share_count`
+ * outbound API calls. Counts are resolved through the `juslintek_social_share_count`
  * filter so site owners can wire in their own data source (e.g. a server-side
  * Graph API call with their own token). Resolved values are cached in a
  * transient for one hour to avoid recomputing on every request.
@@ -23,7 +23,7 @@ final class ShareCount {
      * provider supplies a value (in which case no count badge is rendered).
      */
     public static function get(string $network, string $url): ?int {
-        $key    = 'gratis_social_count_' . md5($network . '|' . $url);
+        $key    = 'juslintek_social_count_' . md5($network . '|' . $url);
         $cached = get_transient($key);
         if (false !== $cached) {
             return null === $cached || '' === $cached ? null : (int) $cached;
@@ -38,7 +38,7 @@ final class ShareCount {
          * @param string   $network Network slug.
          * @param string   $url     Shared URL.
          */
-        $count = apply_filters('gratis_social_share_count', null, $network, $url);
+        $count = apply_filters('juslintek_social_share_count', null, $network, $url);
 
         if (null !== $count && is_numeric($count)) {
             $count = (int) $count;
